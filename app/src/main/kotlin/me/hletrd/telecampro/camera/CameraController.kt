@@ -1075,6 +1075,8 @@ class CameraController internal constructor(
         val previewCfg = OutputConfiguration(cameraOut).apply {
             selection.physicalId?.let { setPhysicalCameraId(it) }
             if (sessionHlg) setDynamicRangeProfile(DynamicRangeProfiles.HLG10)
+            // EXPERIMENT: keep the GL SurfaceTexture out of Camera3's PreviewFrameSpacer.
+            if (cameraOut === preview) setTimestampBase(OutputConfiguration.TIMESTAMP_BASE_SENSOR)
         }
         configs.add(previewCfg)
 
